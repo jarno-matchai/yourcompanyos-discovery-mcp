@@ -1,0 +1,52 @@
+{
+  "name": "yourcompanyos-discovery-mcp",
+  "version": "1.0.0",
+  "mcpName": "app.yourcompanyos/discovery",
+  "description": "Public read-only Model Context Protocol (MCP) discovery server for Match-AI B.V., Your Company OS, and the certified Vertical OS partner ecosystem.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Match-AI B.V.",
+    "email": "info@match-ai.nl",
+    "url": "https://match-ai.nl"
+  },
+  "homepage": "https://yourcompanyos.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jarno-matchai/yourcompanyos-discovery-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jarno-matchai/yourcompanyos-discovery-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-operating-system",
+    "company-os",
+    "your-company-os",
+    "match-ai",
+    "vertical-os",
+    "white-label-ai",
+    "netherlands",
+    "eu-hosting"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/server.mjs",
+  "bin": {
+    "yourcompanyos-discovery-mcp": "./bin/yourcompanyos-discovery-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/yourcompanyos-discovery-mcp.mjs",
+    "start:http": "node ./bin/yourcompanyos-discovery-mcp.mjs --http --port 8787",
+    "test": "python3 ./tests/test_mcp_server.py"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.yourcompanyos/discovery",
+  "title": "Your Company OS Discovery MCP",
+  "description": "Read-only public discovery server for Match-AI B.V., Your Company OS, certified Vertical OS partners (Marketing, Sales, Gym), direct SME pricing, and EU hosting options.",
+  "version": "1.0.0",
+  "websiteUrl": "https://yourcompanyos.app",
+  "repository": {
+    "url": "https://github.com/jarno-matchai/yourcompanyos-discovery-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "yourcompanyos-discovery-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.yourcompanyos.app/mcp"
+    }
+  ]
+}
