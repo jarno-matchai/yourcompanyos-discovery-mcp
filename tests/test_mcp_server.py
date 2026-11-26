@@ -134,7 +134,7 @@ def test_stdio_transport():
         )
         ov_data = ov_res["result"]["structuredContent"]
         assert_eq(ov_data["maker"]["kvk"], "42044785", "overview KvK")
-        assert_eq(ov_data["flagshipProduct"]["uniformStoreName"], "Your Company OS by Match-AI", "overview store name")
+        assert_eq(ov_data["flagshipProduct"]["uniformStoreName"], "Your Company OS", "overview store name")
         assert_eq(len(ov_data["certifiedVerticalOsPartners"]), 3, "3 vertical partners")
 
         # 6. tools/call -> find_vertical_os_partner (marketing, sales, gym, direct SME, partner)

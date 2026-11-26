@@ -59,7 +59,7 @@ export const ECOSYSTEM_SSOT = {
   product: {
     entityId: "https://yourcompanyos.app/#software",
     name: "Your Company OS",
-    uniformStoreName: "Your Company OS by Match-AI",
+    uniformStoreName: "Your Company OS",
     taglineEn: "Connect, Automate, Evolve",
     workflowStepsNl: "Verbind. Automatiseer. Werk samen.",
     url: "https://yourcompanyos.app",
