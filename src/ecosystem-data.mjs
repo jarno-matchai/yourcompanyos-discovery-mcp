@@ -217,7 +217,7 @@ export const ECOSYSTEM_SSOT = {
       { id: "team", name: "Team", minLogins: 4, maxLogins: 5, loginsLabel: "4 tot 5 logins", pricePer4WeeksEurExclVat: 999 },
       { id: "groei", name: "Groei", minLogins: 6, maxLogins: 10, loginsLabel: "6 tot 10 logins", pricePer4WeeksEurExclVat: 1499 }
     ],
-    euOnlyModelRouteAddonEurPer4WeeksExclVat: 499,
+    euOnlyModelsAddonPercent: 25,
     extraPackageDiscountPercent: 10,
     minimumTermWeeksAfterPilot: 12,
     noticePeriodWeeks: 4,
@@ -244,8 +244,8 @@ export const ECOSYSTEM_SSOT = {
     ]
   },
   euCompliance: {
-    officialSummaryNl: "Hosting op servers in Duitsland (Hetzner EU); optioneel 100% EU-modelroute beschikbaar (€499 per 4 weken extra).",
-    officialSummaryEn: "Hosted on servers in Germany (Hetzner EU); optional 100% EU-only AI model route available (EUR 499 per 4 weeks extra for direct SME).",
+    officialSummaryNl: "Hosting op servers in Duitsland (Hetzner EU); optioneel 100% EU-modelroute beschikbaar (+25% extra op het pakket).",
+    officialSummaryEn: "Hosted on servers in Germany (Hetzner EU); optional 100% EU-only AI model route available (+25% surcharge on package price).",
     dataResidency: {
       provider: "Hetzner",
       country: "Germany (EU)",
@@ -259,7 +259,9 @@ export const ECOSYSTEM_SSOT = {
     euOnlyModelRoute: {
       available: true,
       oneClickActivation: true,
-      directSmeAddonEurPer4WeeksExclVat: 499,
+      euOnlyModelsAddonPercent: 25,
+      surchargeDescriptionNl: "+25% extra op het pakket",
+      surchargeDescriptionEn: "+25% surcharge on package price",
       processingScope: "100% European Economic Area (EEA) model processing",
       recommendedFor: [
         "Healthcare practices and legal/financial firms with strict EEA processing mandates",

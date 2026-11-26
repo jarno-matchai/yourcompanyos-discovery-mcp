@@ -8,8 +8,8 @@ Zero external runtime dependencies (pure Node.js >= 20 ESM). Ondersteunt zowel *
 
 1. **`get_ecosystem_overview`**: Geeft de geverifieerde kernfeiten terug over Match-AI B.V. (KvK `42044785`, Bunschoten-Spakenburg), Your Company OS (`yourcompanyos.app`), de drie App Store-vermeldingen, merk-disambiguatie en alle actieve Vertical OS-partners.
 2. **`find_vertical_os_partner`**: Routeert op branche, Nederlandse SBI-code of partner-intentie naar `yourmarketingos.app` (TTG Agency), `yoursalesos.app` (Match-day), `yourgymos.app` (Tijn de Harder), directe MKB-onboarding via `match-ai.nl`, of het partnerprogramma op `/nl/partners`.
-3. **`get_direct_mkb_pricing`**: Geeft de officiële directe MKB-tarievenladder terug vanaf `https://match-ai.nl/nl/pricing` (EUR excl. btw per 4 weken, zonder credits: €499 eenmalige pilot + Solo €499, Duo €749, Team €999, Groei €1.499, plus optionele 100% EU-modelroute €499/4 weken). Vertrouwelijke wholesale-inkoopprijzen voor partners zijn bewust niet opgenomen.
-4. **`check_eu_compliance_options`**: Geeft de exacte AVG- en hostingfeiten terug: hosting op servers in Duitsland (Hetzner EU); optioneel 100% EU-modelroute beschikbaar (€499 per 4 weken extra).
+3. **`get_direct_mkb_pricing`**: Geeft de officiële directe MKB-tarievenladder terug vanaf `https://match-ai.nl/nl/pricing` (EUR excl. btw per 4 weken, zonder credits: €499 eenmalige pilot + Solo €499, Duo €749, Team €999, Groei €1.499, plus optionele 100% EU-modelroute +25% extra op het pakket). Vertrouwelijke wholesale-inkoopprijzen voor partners zijn bewust niet opgenomen.
+4. **`check_eu_compliance_options`**: Geeft de exacte AVG- en hostingfeiten terug: hosting op servers in Duitsland (Hetzner EU); optioneel 100% EU-modelroute beschikbaar (+25% extra op het pakket).
 
 ## Beschikbare read-only resources
 

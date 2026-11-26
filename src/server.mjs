@@ -76,7 +76,7 @@ export const TOOLS = [
         },
         include_eu_model_route: {
           type: "boolean",
-          description: "Optional flag to add the EUR 499 / 4 weeks 100% EU model route add-on."
+          description: "Optional flag to add the +25% 100% EU-only AI model route surcharge to the recurring package price."
         },
         extra_package_count: {
           type: "integer",
@@ -283,7 +283,7 @@ function handleGetDirectMkbPricing(args = {}) {
     creditModel: pricing.creditModel,
     pilot: pricing.pilot,
     tiers: pricing.tiers,
-    euOnlyModelRouteAddonEurPer4WeeksExclVat: pricing.euOnlyModelRouteAddonEurPer4WeeksExclVat,
+    euOnlyModelsAddonPercent: pricing.euOnlyModelsAddonPercent,
     extraPackageDiscountPercent: pricing.extraPackageDiscountPercent,
     minimumTermWeeksAfterPilot: pricing.minimumTermWeeksAfterPilot,
     noticePeriodWeeks: pricing.noticePeriodWeeks,
@@ -303,14 +303,21 @@ function handleGetDirectMkbPricing(args = {}) {
     );
 
     if (matchedTier) {
-      const euAddon = includeEu ? pricing.euOnlyModelRouteAddonEurPer4WeeksExclVat : 0;
+      const euAddonPercent = includeEu ? pricing.euOnlyModelsAddonPercent : 0;
+      const euAddon = includeEu
+        ? Math.round(matchedTier.pricePer4WeeksEurExclVat * pricing.euOnlyModelsAddonPercent) / 100
+        : 0;
+      const recurringTotal = includeEu
+        ? Math.round(matchedTier.pricePer4WeeksEurExclVat * (100 + pricing.euOnlyModelsAddonPercent)) / 100
+        : matchedTier.pricePer4WeeksEurExclVat;
       result.estimate = {
         requestedLogins: logins,
         recommendedTier: matchedTier.name,
         basePricePer4WeeksEurExclVat: matchedTier.pricePer4WeeksEurExclVat,
         euOnlyModelRouteIncluded: includeEu,
+        euOnlyModelsAddonPercent: euAddonPercent,
         euAddonPer4WeeksEurExclVat: euAddon,
-        estimatedRecurringTotalPer4WeeksEurExclVat: matchedTier.pricePer4WeeksEurExclVat + euAddon,
+        estimatedRecurringTotalPer4WeeksEurExclVat: recurringTotal,
         oneTimePilotEurExclVat: pricing.pilot.oneTimePriceEurExclVat,
         extraPackagesRequested: extraPackages,
         extraPackageDiscountEligible: extraPackages > 0,
@@ -322,7 +329,7 @@ function handleGetDirectMkbPricing(args = {}) {
         recommendedTier: "Maatwerk / 11+ logins",
         note: "Voor teams met meer dan 10 betaalde logins stelt Match-AI B.V. een vast tarief op maat op zonder credits.",
         euOnlyModelRouteIncluded: includeEu,
-        euAddonPer4WeeksEurExclVat: includeEu ? pricing.euOnlyModelRouteAddonEurPer4WeeksExclVat : 0,
+        euOnlyModelsAddonPercent: includeEu ? pricing.euOnlyModelsAddonPercent : 0,
         oneTimePilotEurExclVat: pricing.pilot.oneTimePriceEurExclVat,
         contactUrl: ECOSYSTEM_SSOT.company.contact.demoUrl
       };
@@ -356,7 +363,7 @@ function handleCheckEuComplianceOptions(args = {}) {
   if (level === "strict_eea_only") {
     return {
       ...base,
-      recommendation: "Activeer de optionele 100% EU-modelroute met een klik (+EUR 499 per 4 weken excl. btw bij directe MKB-afname)",
+      recommendation: "Activeer de optionele 100% EU-modelroute met een klik (+25% extra op het pakket)",
       euOnlyModelRoute: c.euOnlyModelRoute,
       standardVariantTransparency: c.standardVariantTransparency
     };

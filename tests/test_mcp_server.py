@@ -176,8 +176,11 @@ def test_stdio_transport():
         )
         pr_data = pr_res["result"]["structuredContent"]
         assert_eq(pr_data["pilot"]["oneTimePriceEurExclVat"], 499, "pilot EUR 499")
+        assert_eq(pr_data["euOnlyModelsAddonPercent"], 25, "EU model route +25%")
         assert_eq(pr_data["estimate"]["recommendedTier"], "Team", "4 logins -> Team")
-        assert_eq(pr_data["estimate"]["estimatedRecurringTotalPer4WeeksEurExclVat"], 1498, "999 + 499 EU addon")
+        assert_eq(pr_data["estimate"]["euOnlyModelsAddonPercent"], 25, "estimate EU +25%")
+        assert_eq(pr_data["estimate"]["euAddonPer4WeeksEurExclVat"], 249.75, "25% of 999 = 249.75")
+        assert_eq(pr_data["estimate"]["estimatedRecurringTotalPer4WeeksEurExclVat"], 1248.75, "999 * 1.25 = 1248.75")
 
         # 8. tools/call -> check_eu_compliance_options
         eu_res = send_stdio(
@@ -194,7 +197,10 @@ def test_stdio_transport():
         )
         eu_data = eu_res["result"]["structuredContent"]
         assert "Hosting op servers in Duitsland (Hetzner EU)" in eu_data["officialSummaryNl"], "exact EU wording"
-        assert "optioneel 100% EU-modelroute beschikbaar" in eu_data["officialSummaryNl"], "exact EU model route wording"
+        assert "+25% extra" in eu_data["officialSummaryNl"], "exact +25% EU model route wording"
+        assert "+25% surcharge" in eu_data["officialSummaryEn"], "exact +25% EN EU model route wording"
+        assert "499" not in eu_data["officialSummaryNl"] and "499" not in eu_data["officialSummaryEn"], "no EUR 499 on EU route"
+        assert_eq(eu_data["euOnlyModelRoute"]["euOnlyModelsAddonPercent"], 25, "EU compliance percent = 25")
 
         # 9. resources/list & resources/read
         rlist = send_stdio(proc, {"jsonrpc": "2.0", "id": 22, "method": "resources/list"})
