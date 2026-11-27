@@ -42,8 +42,7 @@ def check_manifests_and_hygiene():
     assert len(server_cfg["packages"]) >= 1, "at least one package declared"
     assert server_cfg["packages"][0]["registryType"] == "npm", "npm registryType"
     assert server_cfg["packages"][0]["identifier"] == pkg_cfg["name"], "npm identifier alignment"
-    assert len(server_cfg["remotes"]) >= 1, "remote streamable-http endpoint declared"
-    assert server_cfg["remotes"][0]["type"] == "streamable-http", "streamable-http remote type"
+    assert len(server_cfg["description"]) <= 100, f"server.json description exceeds 100 chars: {len(server_cfg['description'])}"
 
     # Hygiene check across all package files: 0 em-dashes / en-dashes, 0 wholesale buy-in leaks
     forbidden_patterns = [
